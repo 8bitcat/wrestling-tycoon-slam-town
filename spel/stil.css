@@ -1,0 +1,154 @@
+@font-face{font-family:"Jersey 20";src:url(fonts/jersey20.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Jersey 25";src:url(fonts/jersey25.woff2) format("woff2");font-display:block}
+:root{--k:#2e1f2b;--brun:#9a5b3c;--papp:#fbeccb;--papp2:#ecd3a4;--rod:#d8433b;--rod2:#a42c34;--guld:#f2b53a;--guld2:#c4832a;--bla:#3d6cb8;--gron:#5a9c3e;--vit:#fff8ec;--top:max(env(safe-area-inset-top),10px);--bot:max(env(safe-area-inset-bottom),8px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select{-webkit-user-select:text;user-select:text}
+html,body{height:100%;overflow:hidden;background:var(--k);overscroll-behavior:none;touch-action:none;position:fixed;inset:0}
+body{font:20px/1.1 "Jersey 20",system-ui,sans-serif;color:var(--k)}
+[hidden]{display:none!important}
+#duk{position:absolute;left:0;top:0;image-rendering:pixelated}
+.pix{image-rendering:pixelated;display:block;flex:none}
+h2,h3,header,.kn,.vs,.small,.enamn{font-family:"Jersey 25","Jersey 20",sans-serif;font-weight:400}
+b{font-weight:400;font-family:"Jersey 25","Jersey 20",sans-serif}
+small,.liten{font-size:17px;line-height:1.1}
+/* knappar: en bildpunkts kontur med urfasade hörn */
+.kn{appearance:none;border:0;font-size:22px;line-height:1;color:var(--k);background:var(--papp);min-height:44px;min-width:44px;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:2px;box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 -4px 0 #d9b27c,inset 0 2px 0 #fffdf4;touch-action:manipulation;text-align:center}
+.kn:active{transform:translateY(2px);filter:brightness(.94)}
+.kn.guld{background:var(--guld);box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 -4px 0 var(--guld2),inset 0 2px 0 #ffe490}
+.kn.rodk{background:var(--rod);color:var(--vit);box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 -4px 0 var(--rod2)}
+.kn.av{background:#cdb794;color:#5c4646;box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 -4px 0 #ae9672}
+.kn.bred{width:calc(100% - 4px)}
+.kn.smal{padding:6px 8px;font-size:20px}
+.rund{padding:0;width:44px;height:44px;flex:none}
+.pris{display:inline-flex;align-items:center;gap:4px;font-family:"Jersey 25";white-space:nowrap}
+.pris.stor{font-size:26px}
+.mat{height:12px;background:#4a3040;box-shadow:0 0 0 2px var(--k);position:relative;overflow:hidden;width:100%}
+.mat i{display:block;height:100%;background:var(--guld);box-shadow:inset 0 3px 0 #ffe490,inset 0 -3px 0 var(--guld2);transition:width .6s}
+.mat.rod i,.mat.g-kraft i{background:var(--rod);box-shadow:inset 0 3px 0 #ff9a84,inset 0 -3px 0 var(--rod2)}
+.mat.g-fart i{background:#5a90dc;box-shadow:inset 0 3px 0 #b8d8ff,inset 0 -3px 0 #284a88}
+.puck::after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;background:var(--rod);box-shadow:0 0 0 2px var(--k),inset 2px 2px 0 #ff9a84;animation:gunga .8s steps(2) infinite}
+@keyframes gunga{50%{transform:translateY(-4px)}}
+/* poängtavlan överst */
+#hem{position:absolute;inset:0;pointer-events:none}#hem>*{pointer-events:auto}
+#tavla{position:absolute;left:0;right:0;top:0;padding:calc(var(--top) + 2px) 8px 0;pointer-events:none!important}
+#tavla .kn{pointer-events:auto;position:relative}
+.t1,.t2{display:flex;align-items:center;gap:8px}
+.t2{margin-top:6px}
+.fyll{flex:1}
+.chip .pix{margin:-3px 0}.chip{display:flex;align-items:center;gap:6px;background:var(--k)!important;color:var(--vit);min-height:36px;height:36px;padding:0 10px 0 6px;font-size:23px;margin:4px 2px;box-shadow:0 0 0 2px #6a4a5c!important}
+.kn.chip{height:44px;margin:0 2px}
+.nr{width:40px;height:40px;background:var(--rod);color:var(--vit);font-size:26px;display:grid;place-items:center;box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 0 0 2px #ff9a84;margin:2px;flex:none}
+.nbar{flex:1;min-width:0;background:var(--k);padding:4px 6px 5px;color:var(--vit);font-size:18px}
+.nbar span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* affischen med kvällens match */
+#affisch{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 88px);height:auto;padding:0 44px;touch-action:pan-y}
+.aff{background:var(--papp);box-shadow:0 0 0 2px var(--k),0 6px 0 2px rgba(30,14,28,.45);padding:0 0 6px;text-align:center;position:relative}
+.aff::before,.aff::after{content:"";position:absolute;top:-6px;width:10px;height:10px;background:#b0a898;box-shadow:0 0 0 2px var(--k),inset 2px 2px 0 var(--vit)}.aff::before{left:8px}.aff::after{right:8px}
+.aff>header{background:var(--rod);color:var(--vit);font-size:25px;padding:5px 4px 6px;box-shadow:inset 0 -3px 0 var(--rod2)}
+.a-gala>header{background:#7a4ca8;box-shadow:inset 0 -3px 0 #52307c}.a-tag>header,.a-boss>header{background:var(--bla);box-shadow:inset 0 -3px 0 #284a88}.a-stege>header{background:#b0702c;box-shadow:inset 0 -3px 0 #7c4a2a}.a-kaos>header{background:#2f8a88;box-shadow:inset 0 -3px 0 #1f6a68}.a-rival>header{background:var(--k);color:var(--guld)}
+.duell{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;padding:4px 4px 0;font-size:20px}
+.duell .ena,.duell .andra{display:flex;flex-direction:column;align-items:center;gap:0;background:none;box-shadow:none;padding:0;margin:0;font:20px/1 "Jersey 20";min-width:0}
+.duell .ena span,.duell .andra>span{white-space:normal;line-height:.95;min-height:20px}
+.fjes{display:flex;justify-content:center;margin:0 -10px}.fjes .portratt{margin:0 -4px}
+.duell .ena span{text-decoration:underline;text-decoration-color:var(--guld2);text-underline-offset:3px}
+.vs{font-size:34px;color:var(--rod)}
+.aff p{font-size:18px;padding:3px 8px 0;color:#6a4038}
+.aff footer{display:flex;justify-content:center;gap:16px;padding-top:4px;font-size:22px}
+.klart{display:inline-flex;gap:4px;align-items:center;color:var(--gron);font-size:18px}.klart .pix,.pa .pix{filter:brightness(.45) sepia(1) hue-rotate(60deg)}
+.pilk{position:absolute;top:50%;margin-top:-30px;width:44px;height:60px;padding:0;background:none;box-shadow:none}.pilk.v{left:0;transform:scaleX(-1)}.pilk.h{right:0}.pilk .pix{filter:drop-shadow(2px 0 0 var(--k)) drop-shadow(-2px 0 0 var(--k))}
+.prickar{display:flex;justify-content:center;gap:7px;padding-top:9px}.prickar i{width:8px;height:8px;background:#8a7284;box-shadow:0 0 0 2px var(--k)}.prickar .pa{background:var(--guld)}
+/* menyn är ringens rep med hörnkuddar */
+#rep{position:absolute;left:0;right:0;bottom:0;padding:0 5px var(--bot);display:flex;justify-content:space-between;align-items:flex-end;gap:5px;background:linear-gradient(transparent 26px,var(--k) 26px)}
+#rep::before{content:"";position:absolute;left:0;right:0;top:36px;height:30px;background:linear-gradient(var(--rod) 5px,var(--rod2) 5px 7px,transparent 7px 12px,var(--vit) 12px 17px,#c8b8a8 17px 19px,transparent 19px 24px,#5a90dc 24px 29px,#284a88 29px)}
+.hyn{flex:1 1 0;min-width:0;height:62px;flex-direction:column;gap:2px;padding:4px 0;font-size:18px;background:var(--papp2);position:relative}
+.hyn span{white-space:nowrap}
+.hyn.har{background:var(--guld);box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 0 0 2px #ffe490}
+.hyn.last{filter:saturate(.25) brightness(.8)}
+.h-match{flex:1.25 1 0;height:80px;padding-bottom:9px;background:var(--rod);color:var(--vit);font-size:23px;box-shadow:0 -2px 0 var(--k),0 2px 0 var(--k),-2px 0 0 var(--k),2px 0 0 var(--k),inset 0 -5px 0 var(--rod2),inset 0 2px 0 #ff9a84}
+.h-match .pix{transform-origin:50% 0;animation:klang 2.4s steps(6) infinite}@keyframes klang{0%,70%,100%{transform:none}76%,88%{transform:rotate(-12deg)}82%,94%{transform:rotate(12deg)}}
+/* bladen under ringen */
+#blad{position:absolute;left:6px;right:6px;top:calc(49vh + 8px);bottom:calc(var(--bot) + 88px);background:var(--papp);box-shadow:0 0 0 2px var(--k),0 0 0 4px var(--brun),0 0 0 6px var(--k);display:flex;flex-direction:column}
+#blad.b-vanner{top:calc(var(--top) + 108px)}.nasta{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:17px;line-height:.95;text-align:right;color:#ffe490}
+.skylt{display:flex;align-items:center;justify-content:space-between;background:var(--brun);color:var(--vit);min-height:46px;padding-left:12px;box-shadow:inset 0 2px 0 #c98e52,inset 0 -3px 0 #74482c;flex:none}
+.skylt h2{font-size:27px;line-height:1;padding:4px 0}
+.kryss{background:var(--rod);box-shadow:inset 0 -3px 0 var(--rod2),0 0 0 2px var(--k);margin:0 2px 0 6px}
+.binne,.inne{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:8px;flex:1;min-height:0;overscroll-behavior:contain}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dkort header{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:3px;font-size:19px;background:none;box-shadow:none}.dkort header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbild{height:44px!important;object-fit:cover}.dkort .kn{flex-direction:column;gap:0;line-height:.9;padding:3px 2px;min-height:44px}.dkort{background:var(--papp2);box-shadow:0 0 0 2px var(--k);padding:2px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.dkort>b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dmitt{display:flex;align-items:center;gap:5px;min-height:40px}.dmitt>span{display:flex;flex-direction:column;min-width:0;line-height:.95}.dn{font:17px "Jersey 20";color:#6a4038;white-space:nowrap}
+.dkort small{font:16px/.9 "Jersey 20"}
+.dbygg{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}.dbygg>div{display:flex;gap:5px;align-items:center}.dbygg .kn{flex-wrap:wrap;font-size:18px;padding:4px;gap:2px 6px}
+.flytt{display:flex;align-items:center;gap:8px;background:var(--k);color:var(--vit);padding:6px 8px;margin-bottom:8px;min-height:36px;font-size:19px}.flytt span{flex:none;max-width:70%}.flytt b{flex:1;font-size:21px}.flytt.kan{background:#7a4ca8}
+.liten{color:#6a4038;padding:8px 4px 2px;text-align:center}
+.remsa{display:flex;gap:6px;overflow-x:auto;touch-action:pan-x;padding:3px 3px 7px;margin:0 -4px 4px;flex:none}
+.ans .pix{margin:-4px}.ans{width:56px;height:56px;padding:0;flex:none;overflow:hidden;position:relative}.ans.vald{background:var(--guld)}.ans.traning::after{content:"";position:absolute;inset:auto 3px 3px auto;width:10px;height:10px;background:#5a90dc;box-shadow:0 0 0 2px var(--k)}
+h3{font-size:24px;padding:4px 0}
+.grenar{display:flex;flex-direction:column;gap:7px}.gren{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;background:var(--papp2);box-shadow:0 0 0 2px var(--k);padding:4px 6px}.gren b{display:block;font-size:21px}.gren small{color:#6a4038;font-size:16px;display:block}
+.pinnar{display:flex;gap:3px}.pinnar i{width:9px;height:20px;background:#b79c74;box-shadow:0 0 0 2px var(--k);margin:0 1px}.g-kraft .pa{background:var(--rod)}.g-fart .pa{background:#5a90dc}.g-show .pa{background:var(--guld)}
+.tidn{font:17px "Jersey 20"}
+.pass{background:var(--k);color:var(--vit);padding:8px;margin-bottom:8px;text-align:center}.passrad{display:flex;justify-content:center;gap:8px;font-size:26px;padding:4px;align-items:center}
+.krubrik{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}.flikar{display:flex;gap:4px;flex-wrap:wrap}.fl{font-size:18px;padding:4px 8px;min-height:44px;margin:0;background:#d9bf90}.fl.vald{background:var(--guld)}
+.info{display:flex;flex-direction:column;gap:9px}.stat>div{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;padding:4px 2px}
+.kasten{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}.kasten span{display:flex;align-items:center;gap:7px;font-size:19px}.kasten .pix{background:var(--k);padding:5px;box-sizing:content-box}.kasten .sl{grid-column:1/-1;font-family:"Jersey 25";font-size:22px;color:var(--rod2);justify-content:center}
+.plagg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:2px}.plg{flex-direction:column;gap:2px;min-height:96px;padding:4px 2px;font:17px/1 "Jersey 20";margin:0}.plg b{font-size:19px}.plg.vald{background:var(--guld)}.plg.last{background:var(--papp2)}.pa{display:flex;gap:4px;align-items:center;color:#2f6a24}.leg{color:#7a4ca8}.hem{color:#6a4038}
+/* vännerna */
+.kodruta{display:flex;justify-content:space-between;align-items:center;background:var(--k);color:var(--vit);padding:6px 8px 6px 12px}.kod{display:block;font-size:34px;letter-spacing:2px;color:var(--guld)}
+.laggrad{display:flex;gap:6px;padding:8px 0;align-items:center}.falt{flex:1;min-width:0;height:44px;border:0;background:var(--vit);box-shadow:0 0 0 2px var(--k),inset 0 3px 0 #e0cfae;font:22px "Jersey 20";padding:0 10px;color:var(--k);border-radius:0;margin:2px;appearance:none;outline-offset:3px}
+.tomt{padding:14px 8px;text-align:center;color:#6a4038}
+.van .portratt{margin:-4px -6px}.van{display:grid;grid-template-columns:50px 1fr auto;gap:8px;align-items:center;background:var(--papp2);box-shadow:0 0 0 2px var(--k);padding:3px 6px;margin-bottom:8px}.lank{background:none;box-shadow:none;padding:0;min-height:30px;justify-content:flex-start;text-decoration:underline;text-underline-offset:3px;margin:0;width:100%;overflow:hidden;white-space:nowrap}.vt small{display:flex;gap:6px;align-items:center;color:#6a4038}.gron{width:9px;height:9px;background:#67c03e;box-shadow:0 0 0 2px var(--k)}
+.bossruta{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center;margin-bottom:6px}.bossruta small{display:block;padding-top:6px}
+.tabell{list-style:none}.tabell li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:7px 8px;font-size:21px}.tabell li:nth-child(odd){background:var(--papp2)}.tabell .jag{background:var(--guld)!important}.tabell i{font-style:normal;text-align:center}
+.rod{color:var(--rod2)!important}
+/* rutorna */
+.sloja{position:fixed;inset:0;grid-template-rows:minmax(0,1fr);background:rgba(30,14,28,.62);display:grid;place-items:center;padding:calc(var(--top) + 8px) 14px calc(var(--bot) + 8px);animation:in .14s steps(3);z-index:20}.sloja.bort{opacity:0;transition:opacity .15s steps(3);pointer-events:none}.sloja.ny .ruta{pointer-events:none}@keyframes in{from{opacity:0}}
+.ruta{width:min(100%,370px);max-height:100%;background:var(--papp);box-shadow:0 0 0 2px var(--k),0 0 0 6px var(--rod),0 0 0 8px var(--k),0 0 0 10px var(--guld),0 0 0 12px var(--k);display:flex;flex-direction:column;animation:hopp .22s steps(5)}@keyframes hopp{from{transform:scale(.8)}70%{transform:scale(1.04)}}
+.ruta>.skylt{justify-content:center;position:relative;background:var(--rod);box-shadow:inset 0 2px 0 #ff9a84,inset 0 -3px 0 var(--rod2);padding:0 52px}.ruta>.skylt h2{font-size:30px;text-align:center;padding:7px 0}.ruta .kryss{position:absolute;right:2px;top:2px;margin:0;background:var(--k);box-shadow:none}
+.ruta .inne{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 12px 12px;text-align:center;font-size:21px}.ruta .inne>*{flex:none}.ruta .inne>.kn.bred{min-height:50px;font-size:25px}
+.ruta.hog{height:100%}
+.forlorade>.skylt{background:#5a4a78;box-shadow:inset 0 2px 0 #9a88c0,inset 0 -3px 0 #3e3058}
+.rfig,.nyfig{background:linear-gradient(transparent 96px,#d9b27c 96px 100px,var(--papp2) 100px);width:180px;display:grid;place-items:center;height:116px}.stjarnor{display:flex;gap:5px}
+.rader{width:100%}.rader>div{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;font-size:22px}.rader>div:nth-child(odd){background:var(--papp2)}.rader .pris{font-size:24px}
+.ruta .inne>p{display:flex;gap:6px;align-items:center;justify-content:center}.extra{color:var(--rod2);font-size:20px}.nyn{font-size:27px;line-height:1}
+.nivaruta{background:var(--papp)}
+.gavor{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}.gv{background:var(--papp2);box-shadow:0 0 0 2px var(--k);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;padding:5px 2px;min-height:74px}.gv:last-child{grid-column:span 2}.gv.idag{background:var(--guld);animation:gunga 1s steps(2) infinite}.gv.tagen{opacity:.45}
+.vara{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;background:var(--papp2);box-shadow:0 0 0 2px var(--k);padding:7px 6px;width:100%;text-align:left}.vara>.pix,.vara>.sbild{justify-self:center}.sbild{display:flex;align-items:center;justify-content:center}.sbild .pix+.pix{margin-left:-26px}.vara b{display:block;font-size:22px;line-height:1}.vara small{display:block;font-size:17px;color:#6a4038;padding-top:2px}.vara .brad{color:var(--rod2)}.prisk{min-width:74px}.laddar{opacity:.6}.v-debut,.v-svit{background:#f6d088}
+.mal{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;background:var(--papp2);box-shadow:0 0 0 2px var(--k);padding:7px 8px;text-align:left}.mal .mt small{color:#6a4038}.mal .mat{margin:5px 0 3px}.mal.tagen{opacity:.6}.mal>.pix{filter:brightness(.45) sepia(1) hue-rotate(60deg)}
+.rad{width:calc(100% - 4px);justify-content:space-between;background:var(--papp2);font:21px "Jersey 20";text-align:left;display:flex;align-items:center;min-height:46px;padding:4px 10px;box-shadow:0 0 0 2px var(--k);margin:0}.rad .falt{flex:0 1 180px}.vaxel{font-style:normal;background:#8a7284;color:var(--vit);padding:5px 10px;box-shadow:0 0 0 2px var(--k)}.vaxel.pa{background:var(--gron);color:var(--vit)}
+.fler{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}.spel{gap:10px;justify-content:flex-start;padding:7px}.spel>span{flex:1}.spel small{display:block;color:#6a4038}.spel .pix:last-child{filter:brightness(.3)}
+/* lappar och ord som slår upp */
+#lappar{position:fixed;left:0;right:0;top:calc(var(--top) + 104px);display:grid;place-items:center;pointer-events:none;z-index:30}.lapp{background:var(--k);color:var(--vit);display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:88%;box-shadow:0 0 0 2px var(--guld),0 0 0 4px var(--k);animation:hopp .2s steps(4);font-size:20px}.lapp.bort{opacity:0}
+#flyg{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.flyger.pix{position:absolute;left:0;top:0}
+.small{position:absolute;font-size:27px;color:var(--vit);text-shadow:2px 0 var(--k),-2px 0 var(--k),0 2px var(--k),0 -2px var(--k),2px 2px var(--k),-2px 2px var(--k),2px -2px var(--k),-2px -2px var(--k),0 4px var(--k);transform:translate(-50%,-50%);white-space:nowrap;animation:upp 1s steps(16) forwards;line-height:1}@keyframes upp{0%{transform:translate(-50%,-50%) scale(.5)}12%{transform:translate(-50%,-50%) scale(1.2)}22%,70%{transform:translate(-50%,-60%)}100%{transform:translate(-50%,-150%);opacity:0}}
+.small.stor{font-size:56px;color:var(--guld)}.small.kast{font-size:34px;color:#ffe490}.small.guldig{font-size:38px;color:var(--guld)}.small.bra{color:#a8f070}.small.rod{color:#ff8a78!important}.small.bla{color:#9cd0ff}.small.gra{color:#d8c8d0;font-size:23px}.small.rakna{font-size:62px}
+/* matchen */
+#kamp{position:fixed;inset:0;z-index:5;color:var(--vit)}.yta{position:absolute;inset:0;touch-action:none}
+.ktopp{position:absolute;left:8px;right:8px;top:calc(var(--top) + 2px);display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:start;pointer-events:none}.ktopp .kn{pointer-events:auto}
+.plat{display:flex;align-items:center;background:var(--k);box-shadow:0 0 0 2px #6a4a5c;min-width:0;padding-right:6px;gap:2px}.plat.h{flex-direction:row-reverse;padding:0 0 0 6px;text-align:right}.plat .portratt{margin:-10px -8px -6px}.pl{flex:1;min-width:0}.pl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px;line-height:1.1}
+.liv{height:14px;background:#5a2c34;box-shadow:0 0 0 2px #120a10;position:relative;margin:2px 0 3px}.liv i{position:absolute;left:0;top:0;bottom:0}.plat.h .liv i{left:auto;right:0}.liv .nu{background:#7ad04a;box-shadow:inset 0 3px 0 #c0f090,inset 0 -3px 0 #4c8a36}.liv .efter{background:var(--vit);transition:width .5s .25s}.lag .liv .nu{background:var(--rod);box-shadow:inset 0 3px 0 #ff9a84,inset 0 -3px 0 var(--rod2);animation:blink .4s steps(2) infinite}@keyframes blink{50%{filter:brightness(1.5)}}.plat.ute{opacity:.4}
+.motst{display:flex;flex-direction:column;gap:6px;min-width:0}.motst.flera .portratt{display:none}.motst.flera .plat{padding:2px 6px}.motst.flera .liv{height:9px}
+.rop{position:absolute;left:0;right:0;display:grid;place-items:center;pointer-events:none}.bubbla{background:var(--vit);color:var(--k);font:23px/1 "Jersey 25";padding:7px 14px 9px;box-shadow:0 0 0 2px var(--k),inset 0 -3px 0 var(--papp2);position:relative;animation:hopp .2s steps(4)}.bubbla::after{content:"";position:absolute;left:50%;bottom:-10px;width:12px;height:10px;background:var(--vit);box-shadow:-2px 0 var(--k),2px 0 var(--k),0 2px var(--k)}
+.krad{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:var(--k);padding:3px 14px 5px;text-align:center;font:27px/1 "Jersey 25";pointer-events:none;color:var(--vit);text-shadow:2px 0 var(--k),-2px 0 var(--k),0 2px var(--k),0 -2px var(--k),2px 2px var(--k),-2px 2px var(--k),0 4px var(--k);opacity:0}.krad.syns{opacity:1;animation:puls .5s steps(3) infinite alternate}@keyframes puls{from{transform:translateX(-50%)}to{transform:translateX(-50%) scale(1.07)}}
+.under{position:absolute;left:0;right:0;bottom:var(--bot);pointer-events:none}.under .kn{pointer-events:auto}
+.pubrad{height:62px;padding:4px 40px;display:grid;align-items:center}.pub{height:30px;background:#4a3040;box-shadow:0 0 0 2px var(--k),0 0 0 4px #8a6a7c,0 0 0 6px var(--k);position:relative}.pub i{display:block;height:100%;width:0;background:var(--guld);box-shadow:inset 0 5px 0 #ffe490,inset 0 -5px 0 var(--guld2);transition:width .2s}.pub span{position:absolute;inset:0;display:grid;place-items:center;font:21px "Jersey 25";text-shadow:0 2px var(--k),2px 0 var(--k),-2px 0 var(--k),0 -2px var(--k)}
+.slamkn{height:58px;background:var(--guld);animation:slam .35s steps(2) infinite alternate;width:100%;margin:0;box-shadow:0 0 0 2px var(--k),0 0 0 6px var(--rod),0 0 0 8px var(--k),inset 0 -5px 0 var(--guld2),inset 0 3px 0 #ffe490}.slamkn b{font-size:42px;color:var(--rod2);letter-spacing:2px}@keyframes slam{to{transform:scale(1.05);filter:brightness(1.12)}}
+.kompass{position:absolute;left:0;right:0;top:66px;height:168px;margin:0 auto;width:min(100%,400px)}
+.kd{position:absolute;display:flex;align-items:center;gap:6px;font-size:19px;background:rgba(46,31,43,.78);padding:6px 8px;min-height:32px;line-height:.95}.kd span{max-width:104px}.kd.upp{left:50%;top:0;transform:translateX(-50%)}.kd.ner{left:50%;bottom:0;transform:translateX(-50%)}.kd.upp span,.kd.ner span{max-width:none;white-space:nowrap}.kd.vanster{left:8px;top:63px}.kd.hoger{right:8px;top:63px;flex-direction:row-reverse;text-align:right}
+.kd.vill{background:var(--guld);color:var(--k);box-shadow:0 0 0 2px var(--k)}.kd.vill .pix{filter:brightness(.25)}.lys{animation:lys .3s steps(3)}@keyframes lys{from{background:var(--vit);filter:brightness(1.8)}}
+.kompass .nav{position:absolute;left:50%;top:41px;width:86px;height:86px;margin-left:-43px;background:var(--rod);box-shadow:0 0 0 2px var(--k),0 0 0 5px var(--vit),0 0 0 7px var(--k),inset 0 -6px 0 var(--rod2),inset 0 3px 0 #ff9a84;display:flex;flex-direction:column;align-items:center;justify-content:center;font:21px/1 "Jersey 25";gap:2px}
+.hblock{position:absolute;left:0;right:0;top:176px;display:flex;gap:8px;align-items:center;justify-content:center;font-size:19px;color:#cfe4ff;text-shadow:0 2px var(--k)}.haller .nav{background:var(--bla);box-shadow:0 0 0 2px var(--k),0 0 0 5px #b8d8ff,0 0 0 7px var(--k),inset 0 -6px 0 #284a88}.haller .hblock{color:var(--guld)}
+.bytkn{position:absolute;left:10px;bottom:4px;font-size:20px;padding:4px 10px 4px 4px;background:var(--bla);color:var(--vit);box-shadow:0 0 0 2px var(--k),inset 0 -4px 0 #284a88,inset 0 2px 0 #b8d8ff}.bytb{position:relative;display:block;width:46px;height:44px;overflow:hidden}.bytb .portratt{margin:-6px -7px}.bytb .bl{position:absolute;left:0;bottom:0;height:5px;background:#7ad04a}.klattkn{position:absolute;right:10px;bottom:4px;min-height:58px;font-size:26px;animation:slam .35s steps(2) infinite alternate}
+.kpaus{background:var(--papp2)}.kpaus .pix{filter:brightness(.25)}
+.enamn{position:absolute;left:0;right:0;text-align:center;font-size:44px;line-height:1;color:var(--guld);text-shadow:3px 0 var(--k),-3px 0 var(--k),0 3px var(--k),0 -3px var(--k),0 6px var(--k)}.eprickar{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:12px}.eprickar i{width:20px;height:20px;background:#8a7284;box-shadow:0 0 0 2px var(--k)}.eprickar .ja{background:#a8f070}.eprickar .nej{background:var(--rod)}.entre .krad{font-size:23px;padding:0 14px}
+.ehoppa{position:absolute;right:10px;bottom:calc(var(--bot) + 6px)}
+/* guiden */
+#guide{position:fixed;inset:0;pointer-events:none;z-index:25;display:none}#guide.over,#guide.pekar{display:block}.ghal{position:absolute;box-shadow:0 0 0 2000px rgba(30,14,28,.66)}.gram{position:absolute;box-shadow:0 0 0 3px var(--guld),0 0 0 6px var(--k);animation:slam .4s steps(2) infinite alternate}
+.grad{position:absolute;left:18px;right:18px;text-align:center;display:grid;place-items:center}.grad span{background:var(--vit);color:var(--k);font:24px/1.05 "Jersey 25";padding:9px 14px 11px;box-shadow:0 0 0 2px var(--k),0 0 0 5px var(--guld),0 0 0 7px var(--k)}#guide.over .grad{top:calc(var(--top) + 84px)}
+.ghand{position:absolute;animation:peka .6s steps(4) infinite alternate}@keyframes peka{to{transform:translateY(8px)}}#guide.ivrig .ghand{animation-duration:.25s}#guide.vilar>*{visibility:hidden}
+#guide.over .ghand{left:calc(50% + 6px);top:calc(49vh + 236px)}.ghand.tryck{animation:tr .5s steps(3) infinite alternate}@keyframes tr{to{transform:scale(.8) translateY(8px)}}.ghand.svep{animation:sv 1s steps(8) infinite}@keyframes sv{0%{transform:translateX(-90px)}70%,100%{transform:translateX(90px)}}.ghand.svepupp{animation:svu 1s steps(8) infinite}@keyframes svu{0%{transform:translateY(20px)}70%,100%{transform:translateY(-110px)}}.ghand.hall{animation:ha 1.4s steps(5) infinite}@keyframes ha{0%{transform:none}25%,80%{transform:scale(.8);filter:brightness(1.3)}}
+.ghoppa{position:absolute;right:8px;top:calc(var(--top) + 50px);pointer-events:auto;font:18px "Jersey 20";background:#d9bf90;padding:4px 10px}#guide.pekar .ghoppa{top:calc(var(--top) + 4px)}#guide.over .ghoppa{top:auto;bottom:calc(var(--bot,env(safe-area-inset-bottom)) + 12px);right:auto;left:50%;transform:translateX(-50%)}
+@media (max-height:700px){.kompass{height:146px;top:58px}.kompass .nav{top:34px;width:76px;height:76px;margin-left:-38px}.kd.vanster,.kd.hoger{top:54px}.hblock{top:149px;font-size:17px}.pubrad{height:54px}.slamkn{height:50px}#blad{top:calc(49vh - 22px)}#guide.over .ghand{top:calc(49vh + 216px)}.duell .portratt{margin:-5px 0}.aff p{font-size:17px;padding-top:1px}.vs{font-size:28px}#affisch{bottom:calc(var(--bot) + 84px)}}
+@media (min-width:560px){#blad,#affisch,#rep{left:50%;right:auto;width:500px;margin-left:-250px}.under,.ktopp{max-width:560px;margin:0 auto}}
+
+.entre .krad{background:var(--k);width:max-content;max-width:92vw;margin:0 auto;padding:6px 14px;left:0;right:0}.flytt.kan .kn{min-width:118px;padding:0 10px;flex:none}.flytt.kan span{max-width:none;flex:none}.flytt.kan b{min-width:0}
+.hyn .lng{font-size:16.5px;letter-spacing:-.2px}.dkort header b.lng{font-size:16.5px;letter-spacing:-.3px}.dkort header{min-height:22px}.dkort .dn{color:var(--vit);background:var(--k);padding:1px 4px;font-size:15px;line-height:1}.kd .lng{font-size:16.5px;letter-spacing:-.2px}@media (max-width:400px){.kd span{max-width:90px}}.hyn .lng{font-size:16px}
+@media (min-height:830px){.kompass{top:84px}}@media (min-height:900px){.kompass{top:104px;width:min(100%,430px)}}.plat .pl{padding-left:7px}.plat.h .pl{padding:0 9px 0 0}

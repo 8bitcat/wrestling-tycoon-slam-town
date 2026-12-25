@@ -1,0 +1,22 @@
+// Byggstenarna: element, knappar, rutorna i kö, lapparna och det som flyger till kassan.
+import { t } from './ord.js';
+import { ikon } from './ikoner.js';
+import { spela } from './ljud.js';
+import { kann } from './mobil.js';
+export const $ = (s) => document.querySelector(s);
+export function el(tag, klass = '', barn = null) { const e = document.createElement(tag); if (klass) e.className = klass; for (const b of [].concat(barn ?? [])) if (b != null && b !== false) e.append(b); return e; }
+export function knapp(barn, nar, klass = '', namn = '') { const b = el('button', 'kn ' + klass, barn); b.type = 'button'; if (namn) b.setAttribute('aria-label', namn); b.addEventListener('click', (h) => { h.stopPropagation(); if (b.classList.contains('av')) { spela('nej'); b.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 160); } else { spela('tryck'); kann(); } nar(h); }); return b; }
+export const matare = (del, klass = '') => { const s = el('div', 'mat ' + klass, el('i')); s.firstChild.style.width = Math.round(Math.max(0, Math.min(1, del)) * 100) + '%'; return s; };
+export const pris = (typ, n) => el('span', 'pris', [ikon(typ, 2), n]);
+// ---------- rutorna: en i taget, viktigast först, och aldrig medan guiden eller en match pågår ----------
+const KO = []; let uppe = null, hindra = () => false, tommer = 0; export const narFri = (f) => { hindra = f; }; export const iRuta = () => uppe?.id || ''; export const vantar = () => KO.length;
+export function visaRuta(id, prio, bygg, efter = null) { if (uppe?.id === id || KO.some((q) => q.id === id)) return; KO.push({ id, prio, bygg, efter }); KO.sort((a, b) => b.prio - a.prio); slappFram(); }
+export function slappFram() { if (uppe || tommer || !KO.length) return; const i = KO.findIndex((q) => !hindra(q)); if (i < 0) return; const q = KO.splice(i, 1)[0], slojan = el('div', 'sloja'), klar = () => { if (uppe !== q) return; uppe = null; slojan.classList.add('bort'); setTimeout(() => slojan.remove(), 170); q.efter?.(); tommer = setTimeout(() => { tommer = 0; slappFram(); }, 240); }, r = q.bygg(klar); if (!r) { slappFram(); return; } uppe = q; q.klar = klar; r.classList.add('ruta'); r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); slojan.append(r); q.r = r; slojan.classList.add('ny'); setTimeout(() => slojan.classList.remove('ny'), 300); slojan.addEventListener('click', (e) => { if (e.target === slojan && !r.dataset.fast) klar(); }); $('#rutor').append(slojan); }
+export const stangRuta = () => uppe?.klar(); export const tomKo = () => { KO.length = 0; };
+export function byt(id, bygg) { if (uppe?.id !== id) return; const ny = bygg(uppe.klar); ny.classList.add('ruta'); uppe.r.replaceWith(ny); uppe.r = ny; }
+export function ruta(rubrik, delar, stang, klass = '') { return el('section', klass, [el('header', 'skylt', [el('h2', '', rubrik), stang ? knapp(ikon('kryss', 2), stang, 'rund kryss', t('stang')) : null]), el('div', 'inne', delar)]); }
+let lt = 0; export function lapp(text, bild = null) { const y = $('#lappar'); y.textContent = ''; const l = el('div', 'lapp', [bild, el('span', '', text)]); y.append(l); clearTimeout(lt); lt = setTimeout(() => { l.classList.add('bort'); setTimeout(() => l.remove(), 200); }, 2400); }
+// ord som slår upp över ringen
+export function small(text, x, y, klass = '') { const s = el('b', 'small ' + klass, text), F = $('#flyg'); F.append(s); while (F.children.length > 14) F.firstChild.remove(); const b = s.offsetWidth / 2 + 6; s.style.left = Math.max(b, Math.min(innerWidth - b, x)) + 'px'; s.style.top = y + 'px'; setTimeout(() => s.remove(), 1000); }
+export function flyg(typ, fran, n = 7) { const m = $(typ === 'biljett' ? '#h-biljett' : '#h-mynt')?.getBoundingClientRect(); if (!m?.width || document.hidden) return; for (let i = 0; i < n; i++) { const c = ikon(typ, 2, 'flyger'); $('#flyg').append(c); const x = fran.x + (Math.random() - 0.5) * 90, y = fran.y - 20 - Math.random() * 50; c.animate([{ transform: `translate(${fran.x}px,${fran.y}px)` }, { transform: `translate(${x}px,${y}px)`, offset: 0.35, easing: 'ease-in' }, { transform: `translate(${m.x + 6}px,${m.y + 6}px)` }], { duration: 620 + i * 45, fill: 'both' }).onfinish = () => { c.remove(); if (i % 3 === 0) spela('mynt'); }; } }
+export const mitten = (e) => { const r = e?.getBoundingClientRect?.() || { x: innerWidth / 2, y: innerHeight / 2, width: 0, height: 0 }; return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };

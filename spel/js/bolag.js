@@ -20,7 +20,7 @@ export class Bolag {
   farBiljett(n, vad) { this.S.biljett += n; this.sag('biljett', { n, vad }); return n; }
   dra(n) { if (this.S.biljett < n) return false; this.S.biljett -= n; this.sag('biljettUt', { n }); return true; }
   // ---------- fansen och nivåerna ----------
-  farFans(n) { const S = this.S; S.fans += n; const nya = []; while (S.niva < B.SISTANIVA && S.fans >= B.fanskrav(S.niva + 1)) { S.niva++; nya.push(S.niva); this.farBiljett(B.BILJETT.niva, 'niva'); for (const v of B.NYTT[S.niva] || []) { if (v.startsWith('brottare:')) this.farBrottare(v.slice(9)); else S.nytt.push(v); if (v === 'titel') this.farBrottare(TITEL); this.sag('nytt', { vad: v, niva: S.niva }); } this.sag('niva', { n: S.niva }); } return nya; }
+  farFans(n) { const S = this.S; S.fans += n; const nya = []; while (S.niva < B.SISTANIVA && S.fans >= B.fanskrav(S.niva + 1)) { S.niva++; nya.push(S.niva); this.farBiljett(B.BILJETT.niva, 'niva'); for (const v of B.NYTT[S.niva] || []) { if (v.startsWith('brottare:')) { if (!this.farBrottare(v.slice(9))) this.farBiljett(B.BILJETT.dubblett, 'niva'); } else S.nytt.push(v); if (v === 'titel') this.farBrottare(TITEL); this.sag('nytt', { vad: v, niva: S.niva }); } this.sag('niva', { n: S.niva }); } return nya; }
   farBrottare(id) { if (this.S.lag.includes(id)) return false; this.S.lag.push(id); this.S.nytt.push('brottare:' + id); return true; }
   oppet(vad) { return this.S.niva >= B.nivaFor(vad); }
   nastaNiva() { const S = this.S, n = Math.min(S.niva + 1, B.SISTANIVA); return { n, har: S.fans, fran: B.fanskrav(S.niva), krav: B.fanskrav(n), vad: B.NYTT[n] || [], sista: S.niva >= B.SISTANIVA }; }
@@ -54,7 +54,7 @@ export class Bolag {
   // ---------- kvällens match ----------
   // affischen: vilka möten som går att välja just nu
   affischer(nu = Date.now()) {
-    const S = this.S, ut = [], alla = Object.keys(BROTTARE).filter((k) => k !== S.favorit), fro = (n) => alla[(S.matcher * 7 + n * 11 + S.niva) % alla.length], mot = S.matcher === 0 ? 'ugo' : fro(1);
+    const S = this.S, ut = [], alla = Object.keys(BROTTARE).filter((k) => k !== S.favorit && !(S.matcher < 15 && S.lag.includes(k))), fro = (n) => alla[(S.matcher * 7 + n * 11 + S.niva) % alla.length], mot = S.matcher === 0 ? 'ugo' : fro(1);
     ut.push({ typ: 'vanlig', mot: [mot] }); if (this.oppet('rival') && S.rival.i < RIVALER.length) { const r = RIVALER[S.rival.i] === S.favorit ? 'ugo' : RIVALER[S.rival.i], sist = S.rival.kap === RIVALKAPITEL - 1; if (!sist || this.oppet('final')) ut.push({ typ: sist ? 'final' : 'vanlig', rival: true, kap: S.rival.kap, mot: [r] }); }
     if (this.oppet('gala')) ut.push({ typ: 'gala', regel: this.galaregel(nu), mot: [fro(5)] }); if (this.oppet('tag') && S.lag.length > 1) ut.push({ typ: 'tag', mot: [fro(2), fro(3) === fro(2) ? fro(4) : fro(3)] }); if (this.oppet('stege')) ut.push({ typ: 'stege', mot: [fro(6)] }); if (this.oppet('kaos')) ut.push({ typ: 'kaos', mot: [...new Set([fro(7), fro(8), fro(9), fro(10)])].slice(0, 3) }); if (this.oppet('boss')) ut.push({ typ: 'boss', mot: [this.vecksboss(nu)] }); return ut;
   }
@@ -76,7 +76,7 @@ export class Bolag {
   kopStil(sort, k) { const p = STIL[sort][k]; if (typeof p !== 'number' || this.ager(sort, k) || !this.dra(p)) return false; this.S.ager[sort].push(k); this.sag('stil', { sort, k, p }); return true; }
   kla(id, sort, k) { if (!this.ager(sort, k)) return false; (this.S.stil[id] ||= {})[sort] = k; return true; }
   // ---------- köpen ----------
-  levererat(k) { const g = B.KOP[k], K = this.S.kop; if (!g) return null; if (k !== 'bunt' && k !== 'lada' && K[k]) return null; if (k in K) K[k] = true; if (g.biljett) this.farBiljett(g.biljett, 'kop'); if (g.kassa) K.kavaj = true; if (g.stil) K.legender = true; if (g.brottare) { this.farBrottare('tiny'); if (!this.S.ager.mask.includes('blixt')) this.S.ager.mask.push('blixt'); } this.sag('kopt', { k }); return g; }
+  levererat(k) { const g = B.KOP[k], K = this.S.kop; if (!g) return null; if (k !== 'bunt' && k !== 'lada' && K[k]) return null; if (k in K) K[k] = true; if (g.biljett) this.farBiljett(g.biljett, 'kop'); if (g.kassa) K.kavaj = true; if (g.stil) K.legender = true; if (g.brottare) { this.farBrottare(g.brottare); if (!this.S.ager.mask.includes('blixt')) this.S.ager.mask.push('blixt'); } this.sag('kopt', { k }); return g; }
   // debutpaketet: en gång, efter en vinst från tredje passet, i 72 timmar och sedan aldrig mer
   erbjudandet(nu = Date.now()) { const S = this.S; if (S.kop.debut || !S.erbjud.start || nu > S.erbjud.start + B.ERBJUD.timmar * 36e5) return null; return { k: 'debut', slut: S.erbjud.start + B.ERBJUD.timmar * 36e5 }; }
   startaErbjudande(vann, nu = Date.now()) { const S = this.S; if (!vann || S.erbjud.start || S.kop.debut || S.pass < B.ERBJUD.pass) return false; S.erbjud.start = nu; return true; }

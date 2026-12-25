@@ -3,7 +3,7 @@
 import { MATCH as M, KASTMYNT_TAK } from './balans.js';
 import { BROTTARE, KAST, kastFor } from './brottare.js';
 
-export const H = 1 / 60, NARA = 15, KANT = 44;
+export const H = 1 / 60, NARA = 15, KANT = 35;
 const slump = () => Math.random(), mellan = (a, b) => a + slump() * (b - a), klamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 // hur lång tid varje kast tar, och när det dunsar i mattan
 export const KOREO = { lyft: [1.25, 0.95], press: [1.6, 1.25], plan: [1.75, 1.4], raket: [1.35, 1.1], rep: [1.5, 1.12], axel: [1.05, 0.8], sving: [1.7, 1.4], suplex: [1.2, 0.86], brygga: [1.25, 0.9], rull: [1.1, 0.82], svep: [0.85, 0.5], kna: [1.1, 0.72], flip: [1.05, 0.8] };
@@ -19,7 +19,7 @@ export class Match {
   constructor({ typ = 'vanlig', regel = '', lag, mot, svarighet, guide = false, blockera = true, rephopp = false, publik = 0, sag = () => {} }) {
     Object.assign(this, { typ, regel, guide, blockera, rephopp, sag, tid: 0, rest: 0, publik, onskan: null, onskT: guide ? 1e9 : 9, sett: [], show: 0, mynt: 0, onskade: 0, slammar: 0, kast: 0, block: 0, klar: null, fall: null, stege: 0, stegeMot: 0, paus: 0, skada: 0 });
     const s = svarighet, tung = regel === 'tung' ? 1.3 : 1, snabb = regel === 'snabb' ? 1.25 : 1, gora = (b, lg, styrd, i) => { const st = BROTTARE[b.id].stat, eg = b.tran || [0, 0, 0], ai = !styrd && lg === 1, k = (n) => (0.8 + st[n] * 0.05) * (1 + eg[n] * 0.04); return new Kampe({ id: b.id, stil: b, lag: lg, styrd, x: lg ? 13 + i * 6 : -13 - i * 6, vand: lg ? -1 : 1, kraft: k(0) * tung, fart: k(1) * snabb, show: k(2), svar: ai ? s.svar : 0.5, vind: (ai ? s.vind : 0.6) / snabb, skada: ai ? s.skada : 1, takt: ai ? s.takt : 1, maxliv: Math.round(M.liv * (ai ? s.liv * (typ === 'boss' ? 1.9 : typ === 'final' ? 1.35 : typ === 'kaos' ? 0.7 : typ === 'tag' ? 0.72 : regel === 'jatte' ? 1.4 : 1) : typ === 'final' ? 1.35 : typ === 'kaos' ? 1.3 : typ === 'tag' || typ === 'boss' ? 0.8 : 1)) }); };
-    this.F = [...lag.map((b, i) => gora(b, 0, i === 0, i)), ...mot.map((b, i) => gora(b, typ === 'kaos' ? i + 1 : 1, false, i))]; this.jag = this.F[0]; if (typ === 'kaos') this.F.forEach((f, i) => { f.x = [-28, -9, 10, 29][i]; f.svar = i ? s.svar * 0.8 : 0.5; f.vand = f.x < 0 ? 1 : -1; if (i) { f.skada = s.skada * 0.8; f.vind = s.vind; f.maxliv = f.liv = Math.round(M.liv * s.liv * 0.7); } });
+    this.F = [...lag.map((b, i) => gora(b, 0, i === 0, i)), ...mot.map((b, i) => gora(b, typ === 'kaos' ? i + 1 : 1, false, i))]; this.jag = this.F[0]; if (typ === 'kaos') this.F.forEach((f, i) => { f.x = [-27, -9, 10, 27][i]; f.svar = i ? s.svar * 0.8 : 0.5; f.vand = f.x < 0 ? 1 : -1; if (i) { f.skada = s.skada * 0.8; f.vind = s.vind; f.maxliv = f.liv = Math.round(M.liv * s.liv * 0.7); } });
     if (typ === 'tag' || typ === 'boss') for (const l of [0, 1]) this.F.filter((f) => f.lag === l).forEach((f, i) => { f.inne = i === 0; if (i) f.x = l ? KANT + 6 : -KANT - 6; });
     if (guide) { const m = this.F[1]; m.liv = m.maxliv = 88; m.svar = 0; m.tank = 1e9; m.skada = 0.3; }
     this.valjMal();
@@ -43,7 +43,7 @@ export class Match {
   }
   kanFalla(m) { return this.typ !== 'stege' && m.liv <= m.maxliv * M.pinGrans; }
   svep(dir) {
-    const j = this.jag, m = this.mot; if (this.klar || this.fall || this.paus > 0 || !m || !(j.lage === 'fri' || (j.lage === 'slag' && j.t > j.tid * 0.5)) || j.kyla > 0) return '';
+    const j = this.jag, m = this.mot; if (this.klar || this.fall || this.paus > 0 || !m || ['upp', 'kastas', 'in'].includes(m.lage) || (m.lage !== 'nere' && Math.abs(m.x - j.x) > NARA + 6) || !(j.lage === 'fri' || (j.lage === 'slag' && j.t > j.tid * 0.5)) || j.kyla > 0) return '';
     if (m.lage === 'nere') { if (dir === 'upp' && this.rephopp) { j.byt('rephopp', 1.05); j.fran = j.x; this.sag('rephopp', {}); return 'rephopp'; } return ''; }
     j.vill = dir; j.byt('grip', 0.2 / j.fart); return 'kast';
   }
@@ -90,11 +90,11 @@ export class Match {
     p.n++; if (p.n >= 3) { if (p.mitt && p.ratt < p.krav) return this.sparka(p); this.fall = null; return this.avgor(p.f.lag, 'fall'); }
     if (p.mitt && p.n === 2 && p.ratt === 0 && p.krav > 0) return this.sparka(p); p.t -= p.takt; p.slagit = false; p.tryckt = false;
   }
-  avgor(lag, hur) { if (this.klar) return; this.klar = { vinst: lag === 0, hur, tid: this.tid, show: this.show, mynt: this.mynt, stjarnor: this.stjarnor(), onskade: this.onskade, slammar: this.slammar, kast: this.kast, block: this.block, skada: Math.round(this.skada), fallningar: this.jag.fallningar }; for (const f of this.F) if (f.inne && f.lage !== 'ute') f.byt(f.lag === lag ? 'seger' : f.lage === 'falld' || f.lage === 'nere' ? 'nere' : 'forlust', 99); this.sag('slut', this.klar); }
+  avgor(lag, hur) { if (this.klar) return; this.klar = { vinst: lag === 0, hur, tid: this.tid, show: this.show, mynt: this.mynt, stjarnor: Math.max(lag === 0 ? 1 : 0, this.stjarnor()), onskade: this.onskade, slammar: this.slammar, kast: this.kast, block: this.block, skada: Math.round(this.skada), fallningar: this.jag.fallningar }; for (const f of this.F) if (f.inne && f.lage !== 'ute') f.byt(f.lag === lag ? 'seger' : f.lage === 'falld' || f.lage === 'nere' ? 'nere' : 'forlust', 99); this.sag('slut', this.klar); }
   stjarnor() { const s = this.show; return s > 420 ? 5 : s > 330 ? 4 : s > 245 ? 3 : s > 160 ? 2 : s > 70 ? 1 : 0; }
   // ---------- motståndarna tänker ----------
   tank(f, h) {
-    const m = f.mal; if (!m || f.lage !== 'fri') return; f.tank -= h; const av = Math.abs(m.x - f.x); if (f.tank > 0) return; f.tank = mellan(0.75, 1.5) * (f.takt || 1);
+    const m = f.mal; if (!m || f.lage !== 'fri' || this.guide) return; f.tank -= h; const av = Math.abs(m.x - f.x); if (f.tank > 0) return; f.tank = mellan(0.75, 1.5) * (f.takt || 1);
     if (f.lag === 1 && (this.typ === 'tag') && f.liv < f.maxliv * 0.35) { const p = this.F.find((q) => q.lag === 1 && q !== f && !q.slut && q.liv > f.liv); if (p) return this.vaxla(f, p); }
     if (m.lage === 'nere') { if (this.typ === 'stege') { if (av < 60) { f.x = 0; f.byt('klattrar', 1.6 + f.svar); } return; } if (this.kanFalla(m) && av < NARA + 14 && !this.fall) return this.borjaFall(f, m); f.tank = 0.5; return; }
     if (av > NARA + 6 || ['kastas', 'kastar', 'slamkliv', 'slamsikt', 'slamhopp', 'in'].includes(m.lage)) { f.tank = 0.25; return; }
@@ -118,7 +118,7 @@ export class Match {
         case 'kastar': if (f.duns && f.t >= f.duns) this.kastDuns(f); if (f.lage === 'kastar' && f.t >= f.tid) { f.offer = null; f.byt('fri'); } break;
         case 'kastas': if (!f.av || f.av.lage !== 'kastar') f.byt('nere', 0.8); break;
         case 'traff': case 'yr': case 'ret': case 'upp': case 'in': if (f.t >= f.tid) f.byt('fri'); break;
-        case 'nere': if (f.t >= f.tid) { if (f.liv <= 0 && this.typ !== 'stege' && this.typ !== 'kaos') { const o = f.mal; if (!f.styrd && f.t < f.tid + 2.2) break; if (!f.styrd && o) { f.liv = f.maxliv * 0.12; } else if (f.styrd) f.liv = f.maxliv * 0.06; } if (f.liv <= 0) f.liv = f.maxliv * 0.3; f.byt('upp', 0.45); f.tank = mellan(0.05, 0.4); if (!f.styrd && !this.guide) f.skydd = 1.4 + f.svar * 1.2; } break;
+        case 'nere': if (f.t >= f.tid) { if (this.guide && !f.styrd && this.kanFalla(f)) break; if (f.liv <= 0 && this.typ !== 'stege' && this.typ !== 'kaos') { const o = f.mal; if (!f.styrd && f.t < f.tid + 2.2) break; if (!f.styrd && o) { f.liv = f.maxliv * 0.12; } else if (f.styrd) f.liv = f.maxliv * 0.06; } if (f.liv <= 0) f.liv = f.maxliv * 0.3; f.byt('upp', 0.45); f.tank = mellan(0.05, 0.4); if (!f.styrd && !this.guide) f.skydd = 1.4 + f.svar * 1.2; } break;
         case 'slamkliv': if (f.t >= f.tid) f.byt('slamsikt', 1.5); break;
         case 'slamsikt': if (f.t >= f.tid) { this.slamKraft = 0.6; f.byt('slamhopp', 0.62); } break;
         case 'slamhopp': if (f.t >= f.tid) this.slamDuns(); break;

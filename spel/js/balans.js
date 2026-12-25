@@ -56,7 +56,7 @@ export const TRANVINST = 0.04;                                                  
 export const HOPP = [[60, 2], [600, 6], [2700, 15], [7200, 29], [21600, 62]];
 // priset för att hoppa över sek sekunder, linjärt mellan trappstegen
 export const hoppris = (sek) => { if (sek <= 0) return 0; if (sek <= 60) return 2; for (let i = 1; i < HOPP.length; i++) if (sek <= HOPP[i][0]) { const [a, p] = HOPP[i - 1], [b, q] = HOPP[i]; return Math.max(1, Math.ceil(p + (sek - a) / (b - a) * (q - p))); } return 62; };
-export const BILJETT = { niva: 4, guide: 5, uppdrag: 2, allaUppdrag: 3, gala: 6, rival: 12, boss: 8, mask: 4 };
+export const BILJETT = { niva: 4, guide: 5, uppdrag: 2, allaUppdrag: 3, gala: 6, rival: 12, boss: 8, mask: 4, dubblett: 20 };
 export const GAVA = [{ b: 4 }, { m: 1 }, { b: 6 }, { m: 1.2 }, { b: 8 }, { m: 1.5 }, { b: 15 }];   // m = matchers kassa, b = biljetter
 export const SVIT = { per: 0.05, tak: 0.5 };                                       // extra mynt i dagsgåvan per dag i rad. En missad dag tar bara bort en dag
 
@@ -65,7 +65,7 @@ export const UPPDRAG = { matcher: 3, kast: 10, block: 5, onskan: 4, slam: 3, vin
 export const UPPDRAGMYNT = 0.18;                                                   // andel av en matchs kassa
 
 // ---------- köpen i App Store ----------
-export const KOP = { debut: { biljett: 300, brottare: 'tiny2', mask: 'blixt' }, kavaj: { kassa: KAVAJ }, legender: { stil: 20 }, bunt: { biljett: 100 }, lada: { biljett: 900 }, svit: { biljett: 600, kassa: KAVAJ, stil: 20 } };
+export const KOP = { debut: { biljett: 300, brottare: 'comet', mask: 'blixt' }, kavaj: { kassa: KAVAJ }, legender: { stil: 20 }, bunt: { biljett: 100 }, lada: { biljett: 900 }, svit: { biljett: 600, kassa: KAVAJ, stil: 20 } };
 export const ERBJUD = { pass: 3, timmar: 72, bortaMatcher: 2 };
 
 // ---------- matchen ----------
